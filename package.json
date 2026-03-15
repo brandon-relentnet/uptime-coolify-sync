@@ -4,6 +4,7 @@
   "description": "Sync Coolify deployments to Uptime Kuma monitors",
   "type": "module",
   "scripts": {
+    "dev": "concurrently -n api,web -c blue,green \"tsx watch src/server.ts\" \"vite\"",
     "sync": "tsx src/index.ts",
     "sync:dry": "tsx src/index.ts --dry"
   },
@@ -11,12 +12,26 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "@hono/node-server": "^1.19.11",
+    "@tanstack/react-query": "^5.90.21",
     "dotenv": "^17.3.1",
+    "hono": "^4.12.8",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
     "socket.io-client": "^4.8.3"
   },
   "devDependencies": {
+    "@tailwindcss/postcss": "^4.2.1",
+    "@tailwindcss/vite": "^4.2.1",
     "@types/node": "^25.5.0",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^4.7.0",
+    "concurrently": "^9.2.1",
+    "postcss": "^8.5.8",
+    "tailwindcss": "^4.2.1",
     "tsx": "^4.21.0",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "vite": "^6.4.1"
   }
 }

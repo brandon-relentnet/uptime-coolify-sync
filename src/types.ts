@@ -7,11 +7,22 @@ export interface CoolifyApplication {
   fqdn: string | null
   status: string
   description: string | null
+  build_pack: string
   health_check_enabled: boolean
   health_check_path: string | null
   is_http_basic_auth_enabled: boolean
   http_basic_auth_username: string | null
   http_basic_auth_password: string | null
+  docker_compose_domains: string | null
+}
+
+export interface CoolifyServiceApp {
+  id: number
+  uuid: string
+  name: string
+  human_name: string | null
+  fqdn: string | null
+  status: string
 }
 
 export interface CoolifyService {
@@ -21,15 +32,16 @@ export interface CoolifyService {
   fqdn: string | null
   status: string
   description: string | null
+  applications: CoolifyServiceApp[]
 }
 
-/** Normalized resource extracted from Coolify (application or service) */
+/** Normalized resource extracted from Coolify (application, service, or compose sub-service) */
 export interface CoolifyResource {
   id: number
   uuid: string
   name: string
   urls: string[]
-  type: 'application' | 'service'
+  type: 'application' | 'service' | 'docker-compose'
   status: string
   description: string | null
   healthCheckPath: string | null
@@ -113,4 +125,21 @@ export interface Config {
     password: string
   }
   dryRun: boolean
+}
+
+// --- API types (shared between server and frontend) ---
+
+export interface MergedResource {
+  id: string
+  name: string
+  url: string
+  type: 'application' | 'service' | 'docker-compose'
+  status: string
+  monitored: boolean
+  monitorId: number | null
+  monitorActive: boolean | null
+}
+
+export interface SyncRequest {
+  monitorUrls: string[]
 }
